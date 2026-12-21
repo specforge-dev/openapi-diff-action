@@ -1,0 +1,24 @@
+openapi: "3.0.3"
+info:
+  title: Example Payments API
+  version: "1.0.0"
+paths:
+  /charges:
+    post:
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, amountCents]
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  amountCents:
+                    type: integer
+                    minimum: 100
+                  receiptEmail:
+                    type: string
+                    format: email

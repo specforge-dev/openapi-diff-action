@@ -1,0 +1,16 @@
+{
+  "name": "specforge-openapi-diff-action",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency GitHub Action for OpenAPI 3.x, Swagger 2.0, and JSON-Schema breaking-change diffing with PR comments and zero-server #diff= links.",
+  "scripts": {
+    "test": "node --test test/action.test.mjs"
+  },
+  "license": "MIT",
+  "homepage": "https://specforge.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/specforge-dev/openapi-diff-action.git"
+  }
+}

@@ -1,0 +1,49 @@
+name: "SpecForge OpenAPI Diff Gate"
+description: "Zero-dependency OpenAPI 3.x, Swagger 2.0, and JSON-Schema breaking-change PR gate with Markdown diffs & #diff= share links."
+author: "SpecForge (specforge.dev)"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  before:
+    description: "Path to baseline spec OR git ref:path (for example origin/main:openapi.yaml)"
+    required: true
+  after:
+    description: "Path to updated OpenAPI 3.x, Swagger 2.0, or JSON Schema file"
+    required: false
+    default: "openapi.yaml"
+  fail-on-breaking:
+    description: "Fail the workflow step when breaking changes are detected (true/false)"
+    required: false
+    default: "true"
+  post-pr-comment:
+    description: "Create or update an idempotent summary comment on pull requests (true/false)"
+    required: false
+    default: "true"
+  write-step-summary:
+    description: "Write the Markdown contract diff report to the GitHub Actions job summary (true/false)"
+    required: false
+    default: "true"
+  github-token:
+    description: "GitHub token used to post/update pull request comments"
+    required: false
+    default: "${{ github.token }}"
+
+outputs:
+  has-breaking-changes:
+    description: "true if one or more breaking changes were detected, otherwise false"
+  breaking-count:
+    description: "Number of breaking changes detected"
+  warning-count:
+    description: "Number of warning-level changes detected"
+  non-breaking-count:
+    description: "Number of non-breaking changes detected"
+  share-url:
+    description: "Zero-server https://specforge.dev/#diff=... link when combined specs fit under 12,000 characters"
+  report-markdown:
+    description: "Formatted Markdown diff report"
+
+runs:
+  using: "node20"
+  main: "dist/index.mjs"

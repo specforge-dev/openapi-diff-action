@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run unit tests
+        run: npm test
+      - name: Smoke-test action on sample specs (report-only)
+        id: diff
+        uses: ./
+        with:
+          before: examples/before.yaml
+          after: examples/after.yaml
+          fail-on-breaking: "false"
+          post-pr-comment: "false"
+      - name: Verify outputs
+        run: |
+          test "${{ steps.diff.outputs.has-breaking-changes }}" = "true"
+          test "${{ steps.diff.outputs.breaking-count }}" = "2"
+          echo "Share URL generated: ${{ steps.diff.outputs.share-url }}"
