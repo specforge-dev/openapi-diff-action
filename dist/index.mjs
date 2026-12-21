@@ -116,13 +116,20 @@ export async function upsertPrComment({ repository, prNumber, token, body }) {
   return { posted: true, updated: Boolean(existing) };
 }
 
+function getInput(name, fallback = '') {
+  const hyphenKey = `INPUT_${name.toUpperCase()}`;
+  const underscoreKey = `INPUT_${name.toUpperCase().replace(/-/g, '_')}`;
+  const val = process.env[hyphenKey] ?? process.env[underscoreKey];
+  return (val === undefined || val === '' ? fallback : val).trim();
+}
+
 export async function runAction() {
-  const beforeArg = process.env.INPUT_BEFORE?.trim();
-  const afterArg = (process.env.INPUT_AFTER || 'openapi.yaml').trim();
-  const failOnBreaking = (process.env.INPUT_FAIL_ON_BREAKING || 'true').trim().toLowerCase() !== 'false';
-  const postPrComment = (process.env.INPUT_POST_PR_COMMENT || 'true').trim().toLowerCase() !== 'false';
-  const writeStepSummary = (process.env.INPUT_WRITE_STEP_SUMMARY || 'true').trim().toLowerCase() !== 'false';
-  const token = (process.env.INPUT_GITHUB_TOKEN || process.env.GITHUB_TOKEN || '').trim();
+  const beforeArg = getInput('before');
+  const afterArg = getInput('after', 'openapi.yaml');
+  const failOnBreaking = getInput('fail-on-breaking', 'true').toLowerCase() !== 'false';
+  const postPrComment = getInput('post-pr-comment', 'true').toLowerCase() !== 'false';
+  const writeStepSummary = getInput('write-step-summary', 'true').toLowerCase() !== 'false';
+  const token = getInput('github-token', process.env.GITHUB_TOKEN || '');
 
   if (!beforeArg) {
     console.error('::error::Missing required input: before');

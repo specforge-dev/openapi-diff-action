@@ -62,15 +62,15 @@ test('runAction detects breaking changes, emits outputs, writes step summary, an
     assert.ok(summary.includes('https://specforge.dev/#pricing'));
     assert.ok(summary.includes('https://replay.specforge.dev/'));
 
-    process.env.INPUT_FAIL_ON_BREAKING = 'false';
+    process.env['INPUT_FAIL-ON-BREAKING'] = 'false';
     const warnOnlyCode = await runAction();
-    assert.equal(warnOnlyCode, 0, 'Expected exit code 0 when fail-on-breaking=false');
+    assert.equal(warnOnlyCode, 0, 'Expected exit code 0 when fail-on-breaking=false (hyphenated GitHub Actions env key)');
 
     const identical = path.join(dir, 'same.yaml');
     await writeFile(identical, await readFile(path.join(repoRoot, 'examples/before.yaml'), 'utf8'));
     process.env.INPUT_BEFORE = identical;
     process.env.INPUT_AFTER = identical;
-    process.env.INPUT_FAIL_ON_BREAKING = 'true';
+    process.env['INPUT_FAIL-ON-BREAKING'] = 'true';
     const passCode = await runAction();
     assert.equal(passCode, 0, 'Expected exit code 0 when specs are identical');
   } finally {
